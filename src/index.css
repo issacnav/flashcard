@@ -1,0 +1,405 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Inter', ui-sans-serif, sans-serif;
+  --color-ios-canvas: #0b0b0f;
+  --color-ios-card: #151518;
+  --color-ios-card-back: #131316;
+  --color-ios-muted: #818181;
+  --color-ios-fg: #ffffff;
+  --color-ios-switch-off: #39393d;
+  --color-ios-switch-on: #34c759;
+  --color-ios-hairline: rgb(255 255 255 / 0.08);
+  --color-fg: #ffffff;
+  --color-muted: #818181;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  min-height: 100svh;
+  background: #0b0b0f;
+  color: var(--color-ios-fg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+  min-height: 100svh;
+}
+
+/* Safe areas + responsive padding (notch / home indicator) */
+.safe-screen {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .safe-screen {
+    padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .safe-screen {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ~44px minimum touch targets on small screens */
+@media (max-width: 639.98px) {
+  .ios-glass-circle {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .ios-pager-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .ios-chip-touch {
+    min-height: 2.75rem;
+  }
+}
+
+/* —— Glass materials (lighter, more native) —— */
+.ios-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(44 44 46 / 0.34);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgb(255 255 255 / 0.032);
+  box-shadow:
+    0 4px 18px rgb(0 0 0 / 0.12),
+    0 1px 0 rgb(255 255 255 / 0.04) inset;
+  border-radius: 20px;
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+.ios-chip:hover {
+  background: rgb(50 50 52 / 0.46);
+  border-color: rgb(255 255 255 / 0.05);
+  box-shadow:
+    0 6px 22px rgb(0 0 0 / 0.16),
+    0 1px 0 rgb(255 255 255 / 0.05) inset;
+}
+
+.ios-chip:active {
+  transform: scale(0.97);
+}
+
+.ios-chip--pill {
+  border-radius: 9999px;
+}
+
+.ios-glass-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0;
+  line-height: 0;
+  background: rgb(44 44 46 / 0.3);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgb(255 255 255 / 0.042);
+  box-shadow:
+    0 4px 14px rgb(0 0 0 / 0.12),
+    0 1px 0 rgb(255 255 255 / 0.045) inset;
+  border-radius: 9999px;
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+  color: inherit;
+}
+
+.ios-glass-circle svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ios-glass-circle:hover {
+  background: rgb(52 52 54 / 0.42);
+  border-color: rgb(255 255 255 / 0.065);
+}
+
+.ios-glass-circle:active {
+  transform: scale(0.94);
+}
+
+/* —— Floating bottom toolbar (lighter, shorter) —— */
+.ios-toolbar {
+  background: rgb(24 24 28 / 0.58);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.05);
+  box-shadow:
+    0 12px 40px rgb(0 0 0 / 0.2),
+    0 1px 0 rgb(255 255 255 / 0.04) inset;
+  border-radius: 22px;
+  animation: ios-toolbar-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ios-toolbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ios-counter-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ios-counter {
+  animation: ios-counter-in 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-toolbar,
+  .ios-counter {
+    animation: none;
+  }
+
+  .ios-chip:active,
+  .ios-glass-circle:active,
+  .ios-card-pressable:active {
+    transform: none;
+  }
+}
+
+/* —— Pager capsule (nested glass) —— */
+.ios-pager-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1875rem 0.375rem;
+  background: rgb(255 255 255 / 0.045);
+  border: 1px solid rgb(255 255 255 / 0.045);
+  border-radius: 9999px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+}
+
+.ios-pager-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: rgb(255 255 255 / 0.55);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-pager-btn:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.95);
+}
+
+.ios-pager-btn:active {
+  transform: scale(0.92);
+}
+
+.ios-pager-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* —— Native-style switch (UISwitch-like: lighter track, polished thumb) —— */
+.ios-switch-track {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 2px 4px rgb(0 0 0 / 0.08);
+}
+
+.ios-switch-track[data-on='false'] {
+  background: linear-gradient(180deg, rgb(72 72 74) 0%, rgb(62 62 64) 40%, rgb(56 56 58) 100%);
+}
+
+.ios-switch-track[data-on='true'] {
+  background: linear-gradient(180deg, rgb(80 220 130) 0%, rgb(52 199 89) 42%, rgb(48 185 85) 100%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 2px 4px rgb(0 0 0 / 0.06);
+}
+
+.ios-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255) 0%,
+    rgb(252 252 252) 35%,
+    rgb(248 248 248) 100%
+  );
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.1),
+    0 2px 6px rgb(0 0 0 / 0.16),
+    0 4px 12px rgb(0 0 0 / 0.12),
+    0 0 0 0.5px rgb(0 0 0 / 0.05),
+    0 1px 0 rgb(255 255 255 / 1) inset,
+    0 -1px 1px rgb(0 0 0 / 0.05) inset;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
+}
+
+.ios-switch-track[data-on='true'] .ios-switch-thumb {
+  transform: translateX(20px);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 3px 8px rgb(0 0 0 / 0.18),
+    0 0 0 0.5px rgb(0 0 0 / 0.04),
+    0 1px 0 rgb(255 255 255 / 1) inset,
+    0 -1px 1px rgb(0 0 0 / 0.04) inset;
+}
+
+/* —— Elevated flashcard sheet (inner glow + soft vertical gradient) —— */
+.ios-flashcard-face {
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgb(255 255 255 / 0.055), transparent 45%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.03) 0%, rgb(255 255 255 / 0.01) 38%, transparent 65%),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.04) 0%,
+      rgb(255 255 255 / 0.014) 18%,
+      transparent 50%
+    ),
+    var(--color-ios-card);
+  border: 1px solid rgb(255 255 255 / 0.048);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.055) inset,
+    0 0 0 0.5px rgb(255 255 255 / 0.018) inset,
+    0 20px 56px rgb(0 0 0 / 0.34);
+  border-radius: 30px;
+}
+
+.ios-flashcard-face--back {
+  background:
+    radial-gradient(ellipse 115% 65% at 50% 0%, rgb(255 255 255 / 0.04), transparent 42%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.022) 0%, rgb(255 255 255 / 0.008) 40%, transparent 62%),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.032) 0%,
+      rgb(255 255 255 / 0.01) 16%,
+      transparent 48%
+    ),
+    var(--color-ios-card-back);
+  border: 1px solid rgb(255 255 255 / 0.042);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.038) inset,
+    0 0 0 0.5px rgb(255 255 255 / 0.015) inset,
+    0 18px 52px rgb(0 0 0 / 0.32);
+  border-radius: 30px;
+}
+
+.ios-card-pressable {
+  border-radius: 30px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-card-pressable:active {
+  transform: scale(0.988);
+}
+
+/* —— Hint panel —— */
+.ios-hint-panel {
+  background: rgb(44 44 46 / 0.4);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgb(255 255 255 / 0.055);
+  border-radius: 20px;
+  box-shadow:
+    0 6px 24px rgb(0 0 0 / 0.2),
+    0 1px 0 rgb(255 255 255 / 0.04) inset;
+}
+
+/* —— 3D flashcard flip (softer spring-like easing) —— */
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-flipper {
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-flipper[data-flipped='true'] {
+  transform: rotateX(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face--back {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-flipper {
+    transition-duration: 0.14s;
+    transition-timing-function: ease-out;
+  }
+}
